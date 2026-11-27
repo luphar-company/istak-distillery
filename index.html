@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Istak Distillery — An Exhibition in Seven Halls</title>
+  <meta name="description" content="Istak Distillery, Yerevan. The first and only gin distillery in Armenia — 202 Dry Gin, Istak malted grain vodka and Sharlie apple brandy." />
+  <meta name="theme-color" content="#f2f2f0" />
+  <link rel="preload" href="fonts/Oswald-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/Jost-300-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="media/hero-202-poster.jpg" />
+  <link rel="stylesheet" href="css/fonts.css?v=1795724036" />
+  <link rel="stylesheet" href="css/style.css?v=1795724036" />
+</head>
+<body class="is-loading">
+  <canvas class="liquid" aria-hidden="true"></canvas>
+
+  <!-- ===== Grain + cursor ===== -->
+  <svg class="grain" aria-hidden="true"><filter id="grainf"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainf)"/></svg>
+  <!-- themed scrollbar (the browser's own is hidden) -->
+  <div class="sbar" aria-hidden="true">
+    <span class="sbar__hall mono"><b class="sbar__num">0</b></span>
+    <div class="sbar__track" data-cursor="Scroll">
+      <i class="sbar__line"></i>
+      <i class="sbar__fill"></i>
+      <b class="sbar__thumb"></b>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__label"></span></div></div>
+
+  <!-- ===== Preloader / age gate ===== -->
+  <div class="loader" role="dialog" aria-modal="true" aria-labelledby="gate-q">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+    <div class="loader__mark" aria-hidden="true"><img src="media/logo.png" alt="" width="330" height="158" /><i></i></div>
+    <div class="loader__inner">
+      <div class="loader__gate">
+        <p class="loader__eyebrow mono">Before you enter the exhibition</p>
+        <p id="gate-q" class="loader__q">Are you of legal drinking age<br /><em>in your country?</em></p>
+        <div class="loader__btns">
+          <button class="pill pill--light" data-gate="yes" data-magnetic>Yes, enter</button>
+          <button class="pill pill--ghost" data-gate="no" data-magnetic>Not yet</button>
+        </div>
+        <p class="loader__no mono" hidden>Then the juniper will wait for you. Come back when you are of age.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="head">
+    <a href="#top" class="head__mark" aria-label="Istak Distillery — to the top"><img src="media/logo.png" alt="Istak Distillery" width="76" height="36" /></a>
+    <button type="button" class="head__hall mono" aria-haspopup="true" aria-expanded="false" aria-label="Open the storyline" data-cursor="Story"><span class="head__hall-num">0</span><span class="head__hall-sep">/</span><span class="head__hall-name">Foyer</span><span class="head__hall-caret" aria-hidden="true">⌄</span></button>
+    <div class="head__right">
+      <button class="head__menu" aria-expanded="false" aria-controls="menu" data-magnetic><span class="head__menu-label">Index</span><span class="head__menu-lines"><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <!-- ===== Menu ===== -->
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu__bg"></div>
+    <div class="menu__preview" aria-hidden="true"><img alt="" src="media/p-copper-stills.webp" /></div>
+    <ol class="menu__list">
+      <li><a href="#manifesto" data-img="media/p-gin-green.webp"><span class="mono">I</span>The Foyer</a></li>
+      <li><a href="#process" data-img="media/p-copper-stills.webp"><span class="mono">II</span>The Still</a></li>
+      <li><a href="#bottle" data-img="media/p-gin-row.webp"><span class="mono">202</span>The Bottle</a></li>
+      <li><a href="#collection" data-img="media/p-gin-arch.webp"><span class="mono">III</span>The Collection</a></li>
+      <li><a href="#edition" data-img="media/p-tigran-scatter.webp"><span class="mono">IV</span>The Edition</a></li>
+      <li><a href="#cocktails" data-img="media/p-stir.webp"><span class="mono">V</span>The Cocktail List</a></li>
+      <li><a href="#bar" data-img="media/p-bar-interior.webp"><span class="mono">VI</span>202 Bar</a></li>
+      <li><a href="#tour" data-img="media/p-cellar.webp"><span class="mono">VII</span>The Tour</a></li>
+    </ol>
+    <div class="menu__foot mono"><a href="mailto:sales@istakdistillery.net">sales@istakdistillery.net</a><a href="tel:+37444166446">+374 44 166 446</a><span>Republic Square 1, Yerevan</span></div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ===== HERO: the film, then hung on the wall ===== -->
+    <section class="hero" data-hall="0" data-hall-name="Foyer">
+      <div class="hero__pin">
+        <div class="hero__window">
+          <div class="hero__frame">
+            <video class="hero__video" src="media/hero-202.mp4" poster="media/hero-202-poster.jpg" muted loop playsinline preload="auto"></video>
+            <div class="hero__shade" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="hero__ui">
+          <div class="hero__top mono">
+            <i class="hero__rule"></i>
+            <span>Istak Distillery · Yerevan</span>
+            <span class="hide-sm">The first &amp; only gin distillery in Armenia</span>
+            <span>Est. 2015</span>
+          </div>
+          <div class="hero__center">
+            <p class="hero__kicker mono"><span>202</span> Dry Gin</p>
+            <h1 class="hero__title"><span class="split-lines">Where harmony</span><em class="split-lines">begins.</em></h1>
+          </div>
+          <div class="hero__bottom">
+            <p class="hero__lede">Craft gin, malted grain vodka and apple brandy — distilled in copper, cut with spring water, finished by hand.</p>
+            <span class="hero__scroll mono"><i></i>Scroll</span>
+          </div>
+        </div>
+
+        <div class="hero__placard" aria-hidden="true">
+          <span class="mono">Fig. 01</span>
+          <p><em>202 Dry Gin</em>, the film</p>
+          <span class="mono">Istak Distillery, Yerevan · colour, silent · 0:40, loop</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== I. MANIFESTO ===== -->
+    <section class="manifesto" id="manifesto" data-hall="I" data-hall-name="The Foyer">
+      <div class="wrap">
+        <p class="label mono"><span>Hall I</span><span>The Foyer</span></p>
+        <p class="manifesto__text js-words">Istak opened its doors in Yerevan in 2015, with an aged apple brandy. A decade on, it is the <em>first and only</em> distillery in Armenia devoted to gin — a small house where every batch is still guided by hand.</p>
+
+        <div class="tenets">
+          <article class="tenet">
+            <span class="tenet__no mono">01</span>
+            <h3 class="tenet__h">Raw material, <em>uncompromised</em></h3>
+            <p>Only the finest natural ingredients — they are what give each spirit its vivid taste and aroma.</p>
+          </article>
+          <article class="tenet">
+            <span class="tenet__no mono">02</span>
+            <h3 class="tenet__h">Old traditions, <em>kept</em></h3>
+            <p>Traditional recipes that preserve the true character of the drink, rather than smoothing it away.</p>
+          </article>
+          <article class="tenet">
+            <span class="tenet__no mono">03</span>
+            <h3 class="tenet__h">Every batch, <em>by hand</em></h3>
+            <p>Each production run is managed manually — which lends every bottle its own charm and finesse.</p>
+          </article>
+        </div>
+
+        <figure class="manifesto__fig reveal-img">
+          <img src="media/p-gin-green.webp" alt="A bottle of 202 Dry Gin lying on a sage green surface" loading="lazy" />
+          <figcaption class="mono"><span>Fig. 02</span> 202 Dry Gin, at rest.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== II. PROCESS ===== -->
+    <section class="process" id="process" data-hall="II" data-hall-name="The Still">
+      <div class="wrap">
+        <p class="label mono"><span>Hall II</span><span>The Still</span></p>
+        <h2 class="display split-lines">From juniper<br /><em>to glass</em></h2>
+      </div>
+      <div class="process__grid">
+        <div class="process__media" aria-hidden="true">
+          <div class="process__frame">
+            <div class="pimg is-on"><img class="process__img" src="media/p-copper-pour-m.webp" alt="" decoding="async" /></div>
+            <div class="pimg"><img class="process__img" src="media/p-copper-stills-m.webp" alt="" decoding="async" /></div>
+            <div class="pimg"><img class="process__img" src="media/p-steel-m.webp" alt="" decoding="async" /></div>
+            <div class="pimg"><img class="process__img" src="media/p-gin-arch-m.webp" alt="" decoding="async" /></div>
+          </div>
+          <div class="process__meter mono"><span class="process__meter-val">70</span><span>% vol.</span></div>
+        </div>
+        <ol class="process__steps">
+          <li class="step" data-vol="70">
+            <span class="step__no mono">Stage I — 14 days</span>
+            <h3 class="step__h">Maceration</h3>
+            <p>Seventy percent grain-derived alpha spirit is laid down with juniper. Over two weeks the mixture slowly takes on the colour of tea.</p>
+          </li>
+          <li class="step" data-vol="75">
+            <span class="step__no mono">Stage II — Copper</span>
+            <h3 class="step__h">Distillation</h3>
+            <p>The macerate is distilled in copper to a 75% spirit — the clean, juniper-forward heart of every bottle of 202.</p>
+          </li>
+          <li class="step" data-vol="42">
+            <span class="step__no mono">Stage III — Water</span>
+            <h3 class="step__h">Dilution</h3>
+            <p>Filtered water brings the spirit down to its bottling strength: 42% for Botanical and Bar Edition, 38% for the softer expressions.</p>
+          </li>
+          <li class="step" data-vol="38">
+            <span class="step__no mono">Stage IV — 2 to 4 weeks</span>
+            <h3 class="step__h">Botanicals &amp; rest</h3>
+            <p>Selected botanicals are added last, and the gin rests for two to four weeks until its flavour and aroma settle into one voice.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== INTERLUDE: the 202 bottle in 3D ===== -->
+    <section class="bottle" id="bottle" data-hall="202" data-hall-name="The Bottle">
+      <div class="bottle__pin">
+        <canvas class="bottle__canvas" aria-hidden="true"></canvas>
+        <img class="bottle__still" src="media/b-botanical.webp" alt="202 Botanical Gin bottle" />
+        <div class="bottle__ui">
+          <div class="bottle__top">
+            <p class="label mono"><span>Interlude</span><span>One bottle, four expressions</span></p>
+          </div>
+          <div class="bottle__chapters">
+            <article class="bchap is-on" data-i="0">
+              <span class="mono bchap__no">01 / 04 — 42% vol.</span>
+              <h3 class="bchap__name">Botanical</h3>
+              <p class="bchap__txt">The house original. Juniper-forward and green, finished with carefully selected botanicals.</p>
+              <button class="pill pill--dark" data-open="botanical" data-magnetic>From 13,000 ֏</button>
+            </article>
+            <article class="bchap" data-i="1">
+              <span class="mono bchap__no">02 / 04 — 38% vol.</span>
+              <h3 class="bchap__name">Mandarin</h3>
+              <p class="bchap__txt">Mandarin over juniper, rested two to four weeks until it turns bright and round.</p>
+              <button class="pill pill--dark" data-open="mandarin" data-magnetic>From 12,500 ֏</button>
+            </article>
+            <article class="bchap" data-i="2">
+              <span class="mono bchap__no">03 / 04 — 42% vol.</span>
+              <h3 class="bchap__name">Bar Edition</h3>
+              <p class="bchap__txt">A matte bottle made to be written on — Armenia's first personalisable gin.</p>
+              <button class="pill pill--dark" data-open="bar" data-magnetic>From 7,200 ֏</button>
+            </article>
+            <article class="bchap" data-i="3">
+              <span class="mono bchap__no">04 / 04 — 38% vol.</span>
+              <h3 class="bchap__name">Christmas</h3>
+              <p class="bchap__txt">A tartan collar and festive botanicals — with room for a name or a logo.</p>
+              <button class="pill pill--dark" data-open="christmas" data-magnetic>From 12,000 ֏</button>
+            </article>
+          </div>
+          <ol class="bottle__ticks" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track"><span>Distilled in Yerevan <i>✶</i> Copper stills <i>✶</i> Spring water <i>✶</i> Juniper <i>✶</i> Armenian apples <i>✶</i> Malted grain <i>✶</i> </span><span>Distilled in Yerevan <i>✶</i> Copper stills <i>✶</i> Spring water <i>✶</i> Juniper <i>✶</i> Armenian apples <i>✶</i> Malted grain <i>✶</i> </span></div>
+    </div>
+
+    <!-- ===== III. COLLECTION (horizontal) ===== -->
+    <section class="collection" id="collection" data-hall="III" data-hall-name="The Collection">
+      <div class="collection__pin">
+        <div class="collection__track">
+          <div class="cpanel cpanel--intro">
+            <p class="label mono"><span>Hall III</span><span>The Collection</span></p>
+            <h2 class="display">Ten works,<br /><em>three mediums.</em></h2>
+            <p class="cpanel__lede">Gin, vodka and apple brandy — shown as they leave the still. Select a bottle to read its label.</p>
+            <span class="mono cpanel__hint"><i></i>Keep scrolling</span>
+          </div>
+          <!-- families + bottles injected by main.js -->
+        </div>
+        <div class="collection__progress" aria-hidden="true"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ===== IV. EDITION ===== -->
+    <section class="edition" id="edition" data-hall="IV" data-hall-name="The Edition" data-theme="dark">
+      <div class="edition__pin">
+        <div class="edition__wall">
+          <figure class="ef ef--a"><img src="media/e-gallery-1.webp" alt="Guests at the 202 × Tigran Tsitoghtsyan exhibition" /></figure>
+          <figure class="ef ef--b"><img src="media/b-tigran-box.webp" alt="202 × Tigran Tsitoghtsyan bottle and box" /></figure>
+          <figure class="ef ef--c"><img src="media/e-night.webp" alt="Evening at the edition launch" /></figure>
+          <figure class="ef ef--d"><img src="media/e-gallery-2.webp" alt="A guest in front of Tigran Tsitoghtsyan's artwork" /></figure>
+          <figure class="ef ef--e"><img src="media/e-bar-2.webp" alt="Three bottles of the edition on a wooden bar" /></figure>
+          <figure class="ef ef--main"><img src="media/p-tigran-scatter.webp" alt="Bottles of 202 × Tigran Tsitoghtsyan scattered on white" /></figure>
+        </div>
+        <div class="edition__over">
+          <p class="label mono label--light"><span>Hall IV</span><span>The Edition</span></p>
+          <h2 class="display display--light"><span class="split-lines">202 ×</span><em class="split-lines">Tigran Tsitoghtsyan</em></h2>
+          <p class="edition__lede">A limited edition where the bottle becomes the canvas. The work of Armenian artist Tigran Tsitoghtsyan, wrapped around our 38% dry gin.</p>
+          <button class="pill pill--light" data-open="tigran" data-magnetic data-cursor="View">View the edition — 26,500 ֏</button>
+        </div>
+      </div>
+
+      <div class="tigran">
+       <div class="tigran__sticky wrap">
+        <div class="tigran__stage">
+          <div class="tigran__tilt">
+            <div class="tigran__bottle">
+              <img class="tigran__still" src="media/b-tigran.webp" alt="The 202 × Tigran Tsitoghtsyan bottle" decoding="async" />
+            </div>
+          </div>
+        </div>
+        <div class="tigran__text">
+          <p class="mono eyebrow">Fig. 05 — The object</p>
+          <h3 class="h2"><span class="split-lines">A bottle</span> <em class="split-lines">as a canvas.</em></h3>
+          <p>Matte white glass, wrapped in a work by Armenian artist Tigran Tsitoghtsyan — bodies and hands entwined in black and grey, with the 202 mark set in copper at its centre.</p>
+          <p>Inside, our 38% dry gin: grain alpha spirit and juniper, distilled to 75% and finished with unique botanicals.</p>
+          <dl class="tigran__spec mono">
+            <dt>Edition</dt><dd>Limited</dd>
+            <dt>Strength</dt><dd>38% vol.</dd>
+            <dt>Format</dt><dd>0.5 L</dd>
+            <dt>Price</dt><dd>26,500 ֏</dd>
+          </dl>
+          <button class="pill pill--light" data-open="tigran" data-magnetic>Reserve the edition</button>
+        </div>
+       </div>
+      </div>
+
+      <div class="baredition wrap">
+        <div class="baredition__video">
+          <video src="media/bar-edition.mp4" muted loop playsinline preload="none" data-autoplay></video>
+          <span class="mono">Fig. 04 — Bar Edition, presentation</span>
+        </div>
+        <div class="baredition__text">
+          <p class="mono eyebrow">New — Bar Edition</p>
+          <h3 class="h2"><span class="split-lines">The first gin in Armenia</span> <em class="split-lines">you can sign.</em></h3>
+          <p>A special matte finish turns every bottle of 202 Bar Edition into an object to be written on — a name, a drawing, a wish, a date. Pre-order customisation lets you commission a bottle designed for a single event, gift, brand or person.</p>
+          <p>Made for birthdays, weddings, corporate evenings and collectors' releases. The same 202 character inside; an outside no one else can repeat.</p>
+          <p class="baredition__sign"><em>Every bottle is unique. Every story is yours.</em></p>
+          <button class="pill pill--light" data-open="bar" data-magnetic>Bar Edition — from 7,200 ֏</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== V. COCKTAILS ===== -->
+    <section class="cocktails" id="cocktails" data-hall="V" data-hall-name="The Cocktail List">
+      <div class="wrap">
+        <div class="cocktails__head">
+          <p class="label mono"><span>Hall V</span><span>The Cocktail List</span></p>
+          <h2 class="display split-lines">Five <em>serves</em></h2>
+          <p class="cocktails__lede">Recipes from the house, written for our own spirits. Open one to read the specification.</p>
+        </div>
+        <ol class="clist"><!-- injected --></ol>
+      </div>
+      <div class="cfollow" aria-hidden="true"><div class="cfollow__inner"></div></div>
+    </section>
+
+    <!-- ===== VI. BAR ===== -->
+    <section class="bar" id="bar" data-hall="VI" data-hall-name="202 Bar" data-theme="dark">
+      <div class="bar__hero">
+        <img class="bar__bg" src="media/p-bar-interior.webp" alt="The interior of 202 Bar in low light" />
+        <div class="wrap bar__hero-in">
+          <p class="label mono label--light"><span>Hall VI</span><span>202 Bar</span></p>
+          <h2 class="display display--light bar__title"><span class="split-lines">A place</span><span class="split-lines">no one finds</span><em class="split-lines">by accident.</em></h2>
+        </div>
+      </div>
+
+      <div class="wrap bar__about">
+        <p class="bar__big js-words">Half-light, a soft glow, the grain of wood and glass, quiet conversation and the sound of ice. <em>Time slows down here.</em> Every cocktail is served as a story, and every evening becomes an occasion.</p>
+        <div class="bar__cols">
+          <figure class="bar__fig bar__fig--1" data-speed="-0.12"><img src="media/p-bar-pour.webp" alt="A bartender pouring at 202 Bar" loading="lazy" /></figure>
+          <div class="bar__copy">
+            <p>202 Bar is not simply a bar. It is a room for those who care about taste, detail and atmosphere — nothing here is accidental, from the light and the music to every ingredient in the glass.</p>
+            <p>The menu is built around signature cocktails and spirits from our own still: gin made at the distillery, unexpected pairings of flavour and aroma, the classics read anew, and drinks chosen for your mood.</p>
+          </div>
+          <figure class="bar__fig bar__fig--2" data-speed="0.1"><img src="media/p-bar-night.webp" alt="202 Bar at night" loading="lazy" /></figure>
+        </div>
+      </div>
+
+      <div class="moods wrap">
+        <article class="mood">
+          <figure class="mood__img reveal-img"><img src="media/p-friends.webp" alt="Friends sharing cocktails at the bar" loading="lazy" /></figure>
+          <div class="mood__txt"><span class="mono">/01</span><h3>An evening with friends</h3><p>Easy music, conversation and the right cocktails.</p></div>
+        </article>
+        <article class="mood">
+          <figure class="mood__img reveal-img"><img src="media/p-bartender-red.webp" alt="A bartender finishing a red cocktail" loading="lazy" /></figure>
+          <div class="mood__txt"><span class="mono">/02</span><h3>A date</h3><p>An intimate atmosphere and exactly the right mood.</p></div>
+        </article>
+        <article class="mood">
+          <figure class="mood__img reveal-img"><img src="media/p-private.webp" alt="A private meeting at a corner table" loading="lazy" /></figure>
+          <div class="mood__txt"><span class="mono">/03</span><h3>Private meetings</h3><p>Privacy and comfort for the conversations that matter.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== VII. TOUR ===== -->
+    <section class="tour" id="tour" data-hall="VII" data-hall-name="The Tour">
+      <div class="wrap">
+        <p class="label mono"><span>Hall VII</span><span>The Tour</span></p>
+        <h2 class="display"><span class="split-lines">See where</span> <em class="split-lines">it is made.</em></h2>
+      </div>
+      <div class="tour__expand">
+        <div class="tour__window"><img src="media/p-copper-stills.webp" alt="Copper stills at the Istak distillery" /></div>
+        <p class="tour__window-txt mono">A tour of the first &amp; only gin distillery in Armenia</p>
+      </div>
+      <div class="wrap tour__body">
+        <p class="tour__intro js-words">Here, the traditions of distillation meet modern technology, and every bottle is made with attention to detail. This is not a bottling line — it is the place where the taste, character and story of each spirit are born.</p>
+        <ul class="expect">
+          <li class="expect__item"><figure class="reveal-img"><img src="media/p-workers.webp" alt="Distillers walking the production floor" loading="lazy" /></figure><span class="mono">01</span><p>Understand how a craft approach differs from mass production.</p></li>
+          <li class="expect__item"><figure class="reveal-img"><img src="media/p-steel.webp" alt="Stills and pipework at the distillery" loading="lazy" /></figure><span class="mono">02</span><p>Follow gin from the selection of botanicals to distillation.</p></li>
+          <li class="expect__item"><figure class="reveal-img"><img src="media/p-barrels.webp" alt="Oak barrels in the cellar" loading="lazy" /></figure><span class="mono">03</span><p>Taste our spirits where they are made, guided by an expert.</p></li>
+        </ul>
+        <blockquote class="quote">
+          <p>“It was more than a tour — it’s an experience you want to <em>repeat.</em> The best way to understand gin is to see how it is made.”</p>
+          <cite class="mono">— Inessa, visitor, May 2026</cite>
+        </blockquote>
+        <div class="tour__cta">
+          <p>Imagine the scent of fresh botanicals, copper stills, soft light and a glass of gin in hand.</p>
+          <a class="pill pill--dark" href="mailto:sales@istakdistillery.net?subject=Distillery%20tour%20booking" data-magnetic data-cursor="Book">Book a tour</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="foot" data-theme="dark" data-hall="—" data-hall-name="Exit">
+    <div class="wrap foot__grid">
+      <div>
+        <p class="mono foot__k">Visit</p>
+        <p class="foot__v">Republic Square 1<br />Yerevan, Armenia</p>
+      </div>
+      <div>
+        <p class="mono foot__k">Write &amp; call</p>
+        <p class="foot__v"><a href="mailto:sales@istakdistillery.net">sales@istakdistillery.net</a><br /><a href="tel:+37444166446">+374 44 166 446</a></p>
+      </div>
+      <div>
+        <p class="mono foot__k">Opening hours</p>
+        <dl class="foot__hours js-hours"></dl>
+      </div>
+      <div>
+        <p class="mono foot__k">Now in Yerevan</p>
+        <p class="foot__v"><span class="js-clock">--:--</span> <span class="foot__open js-open"></span></p>
+      </div>
+    </div>
+    <div class="wrap foot__legal mono">
+      <span>© Istak Distillery, Yerevan</span>
+      <span>Please enjoy responsibly. 18+ only.</span>
+      <a href="#top">Back to the foyer ↑</a>
+    </div>
+    <div class="foot__word"><img src="media/logo.png" alt="Istak Distillery" width="1890" height="904" loading="lazy" decoding="async" /></div>
+  </footer>
+
+  <!-- ===== Product drawer ===== -->
+  <aside class="drawer" aria-hidden="true" aria-labelledby="drawer-title" role="dialog">
+    <div class="drawer__scrim" data-close></div>
+    <div class="drawer__panel">
+      <button class="drawer__close mono" data-close aria-label="Close">Close ✕</button>
+      <div class="drawer__media"><img class="drawer__img" alt="" /></div>
+      <div class="drawer__body">
+        <p class="drawer__cat mono"></p>
+        <h3 class="drawer__title" id="drawer-title"></h3>
+        <dl class="drawer__spec mono"></dl>
+        <p class="drawer__text"></p>
+        <div class="drawer__sizes" role="radiogroup" aria-label="Bottle size"></div>
+        <a class="pill pill--dark drawer__cta" href="#" data-magnetic>Reserve by email</a>
+        <p class="drawer__note mono">Prices in Armenian dram. Delivery available — free on orders over 50,000 ֏.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="js/data.js?v=1795724036"></script>
+  <script src="js/main.js?v=1795724036"></script>
+  <script type="module" src="js/bottle3d.js?v=1795724036"></script>
+  <script type="module" src="js/liquid.js"></script>
+</body>
+</html>
